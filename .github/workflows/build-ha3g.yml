@@ -17,13 +17,13 @@ jobs:
 
       - name: Clone kernel source
         run: |
-          git clone --depth 1 https://gitlab.com/exynos5-mainline/linux.git kernel
+          git clone https://gitlab.com/exynos5-mainline/linux.git kernel
           cd kernel
 
       - name: Apply ha3g patch
         run: |
           cd kernel
-          git apply ../ha3g.patch
+          git apply --3way ../ha3g.patch
 
       - name: Build
         run: |
