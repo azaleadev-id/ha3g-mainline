@@ -1,0 +1,40 @@
+name: Build ha3g kernel
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout build repo
+        uses: actions/checkout@v4
+
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-linux-gnueabihf build-essential bc bison flex libssl-dev
+
+      - name: Clone kernel source
+        run: |
+          git clone --depth 1 https://gitlab.com/exynos5-mainline/linux.git kernel
+          cd kernel
+
+      - name: Apply ha3g patch
+        run: |
+          cd kernel
+          git apply ../ha3g.patch
+
+      - name: Build
+        run: |
+          cd kernel
+          make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- exynos_defconfig
+          make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- -j4 zImage dtbs
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ha3g-kernel
+          path: |
+            kernel/arch/arm/boot/zImage
+            kernel/arch/arm/boot/dts/samsung/exynos5420-ha3g.dtb
