@@ -19,6 +19,7 @@ jobs:
         run: |
           git clone https://gitlab.com/exynos5-mainline/linux.git kernel
           cd kernel
+          git checkout 8b9a908da
 
       - name: Apply ha3g patch
         run: |
