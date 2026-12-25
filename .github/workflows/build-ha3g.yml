@@ -21,10 +21,9 @@ jobs:
           cd kernel
           git checkout 8b9a908da
 
-      - name: Apply ha3g patch
+      - name: Apply ha3g changes
         run: |
-          cd kernel
-          git apply --3way ../ha3g.patch
+          cp -r overlay/* kernel/
 
       - name: Build
         run: |
